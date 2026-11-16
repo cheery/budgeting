@@ -118,6 +118,7 @@ export const STR = {
     'msg.badAmount': 'Please enter a valid amount',
     'msg.catExists': 'Category exists or name is empty',
     'msg.imported': 'Imported and merged.',
+    'msg.importProblems': n => `Nothing was imported: ${n} line(s) in the file could not be read. Fix them and import again.`,
 
     'err.quote': 'Unterminated quote',
     'err.amount': s => `Bad amount "${s}"`,
@@ -255,6 +256,7 @@ export const STR = {
     'msg.badAmount': 'Anna kelvollinen summa',
     'msg.catExists': 'Luokka on jo olemassa tai nimi puuttuu',
     'msg.imported': 'Tuotu ja yhdistetty.',
+    'msg.importProblems': n => `Mitään ei tuotu: tiedostossa on ${n} rivi(ä), joita ei voitu lukea. Korjaa ne ja tuo uudelleen.`,
 
     'err.quote': 'Lainausmerkki jäi sulkematta',
     'err.amount': s => `Virheellinen summa "${s}"`,

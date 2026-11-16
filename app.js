@@ -934,7 +934,18 @@ main.addEventListener('change', e => {
     ls.set(K.clientId, el.value.trim() || null);
     render();
   } else if (el.id === 'importFile' && el.files[0]) {
-    el.files[0].text().then(s => {
+    const file = el.files[0];
+    el.value = '';  // so picking the same (fixed) file again fires `change`
+    file.text().then(s => {
+      // merge() keeps only lines that parse, so a bad line would vanish silently.
+      // Refuse the whole import and say which lines need fixing.
+      const bad = core.parse(s).errors.filter(e => !e.warn).sort((a, b) => a.line - b.line);
+      if (bad.length) {
+        const shown = bad.slice(0, 10).map(e => t('text.line', e.line, errorText(t, e)));
+        if (bad.length > 10) shown.push('…');
+        alert(t('msg.importProblems', bad.length) + '\n\n' + shown.join('\n'));
+        return;
+      }
       setText(core.merge(null, text, s), { undoable: true });
       alert(t('msg.imported'));
       scheduleSync();

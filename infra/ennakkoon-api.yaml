@@ -200,7 +200,7 @@ Resources:
     Type: AWS::Lambda::Function
     Properties:
       FunctionName: ennakkoon-api
-      Runtime: nodejs22.x
+      Runtime: nodejs26.x
       Architectures: [arm64]
       Handler: server/handler.handler
       MemorySize: 256
